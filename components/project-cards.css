@@ -1,0 +1,581 @@
+/*
+ * Layout and interaction adapted from the ThreeUI Community
+ * "Bestsellers Book Showcase" (MIT License, https://github.com/MengTo/threeui).
+ * Cover artwork and text are original to this portfolio.
+ */
+
+.pc-stage {
+  /* Change this one line to switch the font, e.g. var(--font-display), Georgia, serif */
+  --pc-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    Baskerville, Georgia, serif;
+  --pc-ink: #29251d;
+  --pc-gold: #c3a47b;
+  --pc-text: #eee2ca;
+  --pc-ease: cubic-bezier(.2, .78, .2, 1);
+  --px: 0;
+  --py: 0;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  font-family: var(--pc-serif);
+  color: var(--pc-text);
+  background:
+    radial-gradient(circle at 49% 84%, rgba(117, 102, 71, .2), transparent 34%),
+    radial-gradient(circle at 14% 4%, rgba(100, 112, 77, .12), transparent 28%),
+    linear-gradient(180deg, #343025 0%, var(--pc-ink) 48%, #211e18 100%);
+}
+
+.pc-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 30;
+  inset: 0;
+  pointer-events: none;
+  opacity: .14;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.pc-word {
+  position: absolute;
+  z-index: 1;
+  top: 11.5%;
+  left: 50%;
+  margin: 0;
+  color: var(--pc-gold);
+  font-size: clamp(120px, 20vw, 325px);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -.085em;
+  line-height: .84;
+  white-space: nowrap;
+  transform: translate3d(calc(-50% + var(--px) * -6px), calc(var(--py) * -6px), 0);
+  transition: transform 900ms var(--pc-ease);
+  user-select: none;
+  pointer-events: none;
+}
+
+.pc-gallery {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  perspective: 1400px;
+}
+
+/* ---------- Card ---------- */
+.pc-card {
+  --hover-y: 0px;
+  --depth: 1;
+  --local-x: calc(var(--px) * 15px * var(--depth));
+  --local-y: calc(var(--py) * 9px * var(--depth));
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  aspect-ratio: .672 / 1;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0;
+  -webkit-tap-highlight-color: transparent;
+  transform:
+    translate3d(calc(-50% + var(--local-x)), calc(var(--hover-y) + var(--local-y)), 0)
+    rotate(var(--r))
+    rotateY(var(--yaw));
+  transform-style: preserve-3d;
+  transition: opacity 500ms ease, transform 520ms var(--pc-ease);
+  will-change: transform;
+}
+
+.pc-card[data-slot="left"] {
+  --x: 23.2%; --y: 40.5%; --w: min(30.5vw, 435px);
+  --r: -8deg; --yaw: -7deg; --depth: .58;
+  z-index: 1;
+}
+.pc-card[data-slot="center"] {
+  --x: 50%; --y: 32.2%; --w: min(33vw, 470px);
+  --r: .8deg; --yaw: -3deg;
+  z-index: 3;
+}
+.pc-card[data-slot="right"] {
+  --x: 77%; --y: 42%; --w: min(30.5vw, 435px);
+  --r: 8deg; --yaw: 7deg; --depth: .58;
+  z-index: 2;
+}
+
+.pc-card:hover,
+.pc-card:focus-visible {
+  --hover-y: -28px;
+  z-index: 8;
+}
+
+/* Entrance: cards rise in once the section scrolls into view */
+.pc-stage[data-in="true"] .pc-card {
+  opacity: 1;
+  animation: pc-rise 1100ms var(--pc-ease) backwards;
+  animation-delay: var(--d);
+}
+
+@keyframes pc-rise {
+  from {
+    opacity: 0;
+    transform:
+      translate3d(calc(-50% + var(--local-x)), calc(var(--hover-y) + var(--local-y) + 110px), 0)
+      rotate(var(--r))
+      rotateY(var(--yaw));
+  }
+}
+
+/* ---------- Book ---------- */
+.pc-book {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 800ms var(--pc-ease);
+}
+
+.pc-card:hover .pc-book,
+.pc-card:focus-visible .pc-book {
+  transform: scale(1.035) rotateX(-1.5deg);
+}
+
+.pc-shadow,
+.pc-back,
+.pc-pages,
+.pc-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 7px 7px 3px;
+}
+
+.pc-shadow {
+  z-index: -2;
+  inset: 5% -4% -2% 4%;
+  border-radius: 12px;
+  background: rgba(24, 18, 10, .7);
+  filter: blur(22px);
+  opacity: .72;
+  transform: translate3d(18px, 28px, -60px);
+}
+
+.pc-back {
+  z-index: 0;
+  background: var(--cover-color);
+  box-shadow: 0 18px 30px rgba(24, 18, 10, .4);
+  transform: translate3d(7px, 1px, -26px);
+}
+
+.pc-pages {
+  z-index: 1;
+  inset: 1.7% 1.4% 1.7% 3.8%;
+  border: 1px solid rgba(84, 68, 45, .25);
+  border-radius: 2px 5px 5px 2px;
+  background:
+    repeating-linear-gradient(0deg, rgba(105, 86, 58, .14) 0, rgba(105, 86, 58, .14) 1px, transparent 1px, transparent 2.8px),
+    linear-gradient(90deg, #cfc1a4 0%, #f2e8d2 14%, #e7dac0 87%, #cbb894 100%);
+  box-shadow: 7px 5px 16px rgba(31, 23, 13, .26);
+  transform: translate3d(7px, 1px, -12px);
+}
+
+.pc-pages::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 1px;
+  left: 1px;
+  height: 8px;
+  border-radius: 2px 4px 0 0;
+  background: repeating-linear-gradient(90deg, #d9cbae 0, #d9cbae 2px, #f2e7cf 2px, #f2e7cf 5px);
+  transform: skewX(-8deg);
+  transform-origin: bottom left;
+}
+
+.pc-pages::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -7px;
+  width: 8px;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: repeating-linear-gradient(0deg, #cbb995 0, #cbb995 1px, #eee3cd 1px, #eee3cd 3px);
+  box-shadow: 3px 2px 7px rgba(35, 26, 14, .18);
+  transform: skewY(-2deg);
+  transform-origin: left center;
+}
+
+.pc-front {
+  z-index: 3;
+  overflow: hidden;
+  border: 1px solid rgba(238, 224, 194, .2);
+  background-color: #e9dcc0;
+  background-image:
+    radial-gradient(circle at 28% 18%, rgba(255, 250, 236, .7), transparent 55%),
+    radial-gradient(circle at 80% 90%, rgba(150, 110, 60, .18), transparent 50%),
+    linear-gradient(160deg, #f1e6cb 0%, #e6d6b2 55%, #d8c49b 100%);
+  box-shadow:
+    0 25px 38px rgba(24, 18, 10, .4),
+    inset -12px 0 18px rgba(0, 0, 0, .16),
+    inset 4px 0 9px rgba(255, 255, 255, .12);
+  transform: translate3d(0, 0, 12px);
+}
+
+/* Spine shading */
+.pc-front::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5.5%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .35), rgba(255, 255, 255, .08) 35%, rgba(0, 0, 0, .12) 75%, transparent);
+  mix-blend-mode: multiply;
+  opacity: .8;
+}
+
+.pc-art {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pc-copy {
+  position: absolute;
+  z-index: 2;
+  inset: 5.8% 7.5% 5.5%;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  align-content: start;
+  color: var(--cover-ink);
+  text-align: center;
+  text-shadow: 0 1px 0 rgba(241, 226, 196, .24);
+}
+
+.pc-kicker {
+  font-size: clamp(8px, .72vw, 11px);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.pc-title {
+  margin-top: 2.2%;
+  font-size: clamp(35px, 4.3vw, 64px);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: .9;
+  white-space: pre-line;
+}
+
+.pc-subtitle {
+  margin-top: 3%;
+  font-size: clamp(10px, 1.05vw, 15px);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: .035em;
+}
+
+.pc-footer {
+  align-self: end;
+  padding-top: 3%;
+  border-top: 1px solid currentColor;
+  font-size: clamp(7px, .62vw, 9px);
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+/* Torn-paper "View" badge */
+.pc-badge {
+  position: absolute;
+  z-index: 6;
+  top: 47%;
+  left: 50%;
+  display: grid;
+  width: 94px;
+  height: 66px;
+  place-items: center;
+  color: #312a21;
+  background: #efe3ca;
+  clip-path: polygon(
+    3% 22%, 10% 8%, 25% 7%, 38% 1%, 51% 6%, 66% 2%,
+    77% 10%, 92% 11%, 96% 26%, 100% 39%, 95% 52%, 99% 67%,
+    88% 79%, 83% 93%, 68% 94%, 55% 100%, 42% 94%, 27% 98%,
+    17% 88%, 4% 84%, 5% 69%, 0 57%, 5% 43%, 1% 34%
+  );
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: .12em;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.76) rotate(-3deg);
+  transition: opacity 260ms ease, transform 420ms var(--pc-ease);
+  pointer-events: none;
+}
+
+.pc-card:hover .pc-badge,
+.pc-card:focus-visible .pc-badge {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1) rotate(-3deg);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .pc-word { top: 14%; font-size: clamp(110px, 24vw, 220px); }
+  .pc-card[data-slot="left"]   { --x: 14%; --y: 41%; --w: min(49vw, 360px); }
+  .pc-card[data-slot="center"] { --x: 50%; --y: 35%; --w: min(54vw, 395px); }
+  .pc-card[data-slot="right"]  { --x: 87%; --y: 42%; --w: min(49vw, 360px); }
+}
+
+@media (max-width: 560px) {
+  .pc-word { top: 18%; font-size: 30vw; }
+  .pc-card[data-slot="left"]   { --x: 4%;  --y: 45%; --w: 66vw; }
+  .pc-card[data-slot="center"] { --x: 50%; --y: 40%; --w: 72vw; }
+  .pc-card[data-slot="right"]  { --x: 96%; --y: 46%; --w: 66vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-stage *,
+  .pc-stage *::before,
+  .pc-stage *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+/* ---------- Opening the book to show a project ---------- */
+
+.pc-word {
+  transition: opacity 500ms ease, transform 900ms var(--pc-ease);
+}
+
+.pc-card {
+  transition: opacity 500ms ease, filter 500ms ease, transform 700ms var(--pc-ease);
+}
+
+.pc-front {
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform 1100ms var(--pc-ease), box-shadow 600ms ease;
+}
+
+/* Hide the headline while a book is open */
+.pc-stage[data-open="true"] .pc-word {
+  opacity: 0;
+  transform: translate3d(-50%, -40px, 0);
+}
+
+/* Other books sink away and blur */
+.pc-stage[data-open="true"] .pc-card:not(.is-selected) {
+  opacity: 0;
+  filter: blur(10px);
+  pointer-events: none;
+  transform: translate3d(-50%, 60vh, -200px) scale(.8);
+}
+
+/* The chosen book moves to the left side */
+.pc-stage[data-open="true"] .pc-card.is-selected {
+  z-index: 14;
+  left: 27%;
+  top: 50%;
+  width: min(30vw, 420px);
+  transform: translate3d(-50%, -50%, 0) rotate(-3deg);
+  cursor: default;
+}
+
+.pc-stage[data-open="true"] .pc-card.is-selected .pc-book {
+  transform: none;
+}
+
+/* The cover swings open, revealing the pages behind it */
+.pc-stage[data-open="true"] .pc-card.is-selected .pc-front {
+  transform: translate3d(0, 0, 18px) rotateY(-150deg);
+  transition-delay: 150ms;
+  box-shadow: 25px 26px 44px rgba(29, 21, 11, .34);
+}
+
+.pc-stage[data-open="true"] .pc-badge {
+  opacity: 0;
+}
+
+/* The page with the project details */
+.pc-detail {
+  position: absolute;
+  z-index: 13;
+  top: 50%;
+  right: 6%;
+  width: min(44vw, 560px);
+  max-height: 78svh;
+  overflow-y: auto;
+  padding: 36px 40px;
+  transform: translateY(-50%);
+  border-radius: 4px 10px 10px 4px;
+  background: linear-gradient(90deg, #cfc1a4 0%, #f2e8d2 10%, #efe3ca 100%);
+  color: var(--pc-ink);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.pc-stage[data-open="true"] .pc-detail {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 700ms ease 700ms;
+}
+
+.pc-back-btn {
+  display: inline-block;
+  margin-bottom: 22px;
+  padding: 8px 16px;
+  border: 1px solid #b5562e;
+  border-radius: 999px;
+  background: transparent;
+  color: #b5562e;
+  font: inherit;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+
+.pc-back-btn:hover {
+  background: #b5562e;
+  color: #f2e8d2;
+}
+
+.pc-d-kicker {
+  margin: 0 0 10px;
+  color: #b5562e;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.pc-d-title {
+  margin: 0;
+  font-size: clamp(36px, 4vw, 56px);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1;
+}
+
+.pc-d-sub {
+  margin: 10px 0 0;
+  color: #5a3a22;
+  font-size: 18px;
+  font-style: italic;
+}
+
+.pc-d-what {
+  margin: 20px 0 0;
+  color: #3b3126;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.pc-d-label {
+  margin: 26px 0 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(43, 33, 24, .3);
+  color: #b5562e;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.pc-d-steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pc-step;
+}
+
+.pc-d-steps li {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  counter-increment: pc-step;
+  color: #3b3126;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.pc-d-steps li::before {
+  content: counter(pc-step, decimal-leading-zero);
+  padding-top: 3px;
+  color: #b5562e;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.pc-d-stack {
+  margin: 24px 0 0;
+  color: #5a3a22;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+/* Phones: the book moves to the top and the details sit below */
+@media (max-width: 900px) {
+  .pc-stage[data-open="true"] .pc-card.is-selected {
+    left: 50%;
+    top: 26%;
+    width: min(50vw, 260px);
+  }
+
+  .pc-detail {
+    top: auto;
+    right: 5%;
+    bottom: 3%;
+    left: 5%;
+    width: auto;
+    max-height: 56svh;
+    padding: 24px;
+    transform: none;
+  }
+}
+/* ---------- Parallax layers ---------- */
+.pc-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pc-layer--glow { z-index: 0; }
+.pc-layer--word { z-index: 1; }
+.pc-layer--gallery { z-index: 5; }
+
+.pc-layer--gallery .pc-gallery {
+  pointer-events: auto;
+}
+
+.pc-glow {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  width: 900px;
+  height: 600px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(201, 168, 124, .14), transparent 65%);
+}
