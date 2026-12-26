@@ -82,36 +82,6 @@ export default function Contact() {
         <div className="ct-main">
 
         
-          {/* CV card */}
-          <div className="ct-card">
-            <div className="ct-card-head">
-              <h3 className="ct-card-title">
-                <Svg size={22}>
-                  <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
-                  <path d="M14 3v6h6" />
-                </Svg>
-                My CV
-              </h3>
-              <a className="ct-icon-btn" href="/cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open CV in a new tab">
-                <Svg size={18}>
-                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                </Svg>
-              </a>
-            </div>
-
-            {/* shortcut: a picture of page 1; re-render public/cv-preview.png when the CV changes */}
-            <a className="ct-cv-frame" href="/cv.pdf" target="_blank" rel="noopener noreferrer">
-              <Image src="/cv-preview.png" alt="Preview of page 1 of my CV. Opens the PDF." width={980} height={1268} sizes="(max-width: 900px) 90vw, 500px" />
-            </a>
-
-            <a className="ct-download" href="/cv.pdf" download>
-              <Svg size={20}>
-                <path d="M12 3v12M7 10l5 5 5-5M4 21h16" />
-              </Svg>
-              Download My CV
-            </a>
-          </div>
-
           {/* Form card */}
           <div className="ct-card">
             <div className="ct-card-head">

@@ -1,6 +1,6 @@
 import "./background.css";
 
-/* All facts here come from public/cv.pdf. Update both together. */
+/* All facts here come from my CV. Update both together. */
 const entries = [
   {
     heading: "Education",
