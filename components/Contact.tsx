@@ -32,13 +32,14 @@ function ChatIcon() {
 
 export default function Contact() {
   const [status, setStatus] = useState("");
+  const [copied, setCopied] = useState("");
 
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(EMAIL);
-      setStatus("Email address copied.");
+      setCopied("Copied");
     } catch {
-      setStatus(`Could not copy. The address is ${EMAIL}`);
+      setCopied("Could not copy. Select the address instead.");
     }
   }
 
@@ -71,6 +72,7 @@ export default function Contact() {
             <div className="ct-email">
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               <button type="button" onClick={copyEmail}>Copy email</button>
+              <span role="status">{copied}</span>
             </div>
                     </div>
         </div>

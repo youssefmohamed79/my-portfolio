@@ -59,11 +59,11 @@ export default function BookSpread({ project, onClose }: { project: Project; onC
       onClick={(e) => e.target === ref.current && ref.current.close()}
       style={{ "--cover-color": project.frame } as CSSProperties}
     >
+      <button type="button" className="spread-close" onClick={() => ref.current?.close()}>
+        Close the book
+      </button>
+      <div className="spread-scroll">
       <div className="spread-book">
-        <button type="button" className="spread-close" onClick={() => ref.current?.close()}>
-          Close the book
-        </button>
-
         <article className="spread-page spread-page--text">
           <p className="spread-status">{project.status}</p>
           <h3 id="spread-title">{project.name}</h3>
@@ -87,6 +87,7 @@ export default function BookSpread({ project, onClose }: { project: Project; onC
         <span className="spread-leaf" aria-hidden="true">
           {project.coverTitle}
         </span>
+      </div>
       </div>
     </dialog>
   );

@@ -210,7 +210,6 @@
 }
 
 .pc-front {
-  container-type: inline-size;
   z-index: 3;
   overflow: hidden;
   border: 1px solid rgba(238, 224, 194, .2);
@@ -261,7 +260,7 @@
 }
 
 .pc-kicker {
-  font-size: max(11px, 3.4cqw);
+  font-size: max(11px, calc(var(--w) * 0.034));
   font-style: italic;
   font-weight: 600;
   letter-spacing: .16em;
@@ -270,7 +269,7 @@
 
 .pc-title {
   margin-top: 2.2%;
-  font-size: 13.6cqw;
+  font-size: calc(var(--w) * .136);
   font-weight: 600;
   letter-spacing: -.055em;
   line-height: .9;
@@ -279,7 +278,7 @@
 
 .pc-subtitle {
   margin-top: 3%;
-  font-size: max(12px, 4.4cqw);
+  font-size: max(12px, calc(var(--w) * 0.044));
   font-style: italic;
   font-weight: 600;
   letter-spacing: .035em;
@@ -289,7 +288,7 @@
   align-self: end;
   padding-top: 3%;
   border-top: 1px solid currentColor;
-  font-size: max(10px, 3cqw);
+  font-size: max(10px, calc(var(--w) * 0.03));
   font-weight: 700;
   letter-spacing: .18em;
   text-transform: uppercase;
@@ -402,7 +401,7 @@
   }
 
   .pc-card[data-slot] {
-    --w: min(100%, 340px);
+    --w: min(calc(100vw - 40px), 340px);
     position: relative;
     left: auto;
     top: auto;

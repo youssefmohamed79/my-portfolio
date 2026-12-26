@@ -113,7 +113,7 @@ export const projects: Project[] = [
     stepsLabel: "How it is built",
     steps: [
       "Police, fire and ambulance screens open the dialer or a pre-written SMS with your details.",
-      "Car help searches Maps for gas stations or towing, takes an accident photo, calls your contact, shares your location and lists breakdown steps.",
+      "Car help opens a Maps search for gas stations or towing, the camera for an accident photo, the dialer for your contact, or a pre-written SMS with your location, and lists breakdown steps.",
       "A medical report is stored on the phone with SharedPreferences. There is no server.",
       "A shared base screen applies the look once, using inheritance.",
       "Also: Bluetooth on/off, paired and nearby device lists, and rotation driven by the accelerometer.",

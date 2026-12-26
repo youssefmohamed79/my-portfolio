@@ -44,7 +44,6 @@
   font-style: italic;
   font-weight: 600;
   line-height: 1.2;
-  text-wrap: balance;
 }
 
 .hero-lede {
@@ -53,7 +52,6 @@
   color: rgba(237, 227, 207, .82);
   font-size: 15px;
   line-height: 1.6;
-  text-wrap: balance;
 }
 
 .hero-actions {
