@@ -1,0 +1,78 @@
+.bg-section {
+  padding: 110px 20px;
+  background: var(--bg);
+}
+
+/* A single printed page, the same paper as the books */
+.bg-sheet {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 56px clamp(22px, 6vw, 72px);
+  border-radius: 6px;
+  background: linear-gradient(160deg, #f4ebd5, #e6d6b2);
+  color: var(--ink);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .35);
+}
+
+.bg-sheet h2 {
+  margin: 0 0 32px;
+  font-family: var(--serif);
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.bg-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  padding: 26px 0;
+  border-top: 1px solid rgba(43, 33, 24, .28);
+}
+
+.bg-row h3 {
+  margin: 0;
+  color: var(--rust-deep);
+  font-family: var(--serif);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.bg-item + .bg-item {
+  margin-top: 22px;
+}
+
+.bg-item h4 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.bg-item p {
+  max-width: 62ch;
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.bg-item .bg-meta {
+  color: #5a3a22;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+@media (max-width: 640px) {
+  .bg-section {
+    padding: 72px 14px;
+  }
+
+  .bg-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

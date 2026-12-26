@@ -1,0 +1,111 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 100svh;
+  padding: 84px 16px 28px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 35%, #3b382d 0%, var(--bg) 55%, #24221b 100%);
+}
+
+.hero-glow {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  width: 1000px;
+  height: 720px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(201, 168, 124, .12), transparent 68%);
+  pointer-events: none;
+}
+
+.hero-orbit {
+  position: relative;
+  z-index: 2;
+  width: min(940px, 100%);
+}
+
+.hero-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-role {
+  margin: 0;
+  color: var(--tan);
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.hero-lede {
+  max-width: 54ch;
+  margin: 8px 0 0;
+  color: rgba(237, 227, 207, .82);
+  font-size: 15px;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 26px;
+  border: 1px solid rgba(201, 168, 124, .75);
+  border-radius: 999px;
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 220ms ease, color 220ms ease, transform 220ms cubic-bezier(.2, .78, .2, 1);
+}
+
+.hero-btn--main {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--ink);
+}
+
+.hero-btn:hover {
+  background: var(--tan);
+  border-color: var(--tan);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.hero-socials {
+  display: flex;
+}
+
+.hero-social {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  color: rgba(237, 227, 207, .78);
+  transition: color 200ms ease, background 200ms ease;
+}
+
+.hero-social:hover {
+  background: rgba(237, 227, 207, .1);
+  color: var(--cream);
+}

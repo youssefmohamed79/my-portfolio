@@ -1,0 +1,60 @@
+.dock-wrap {
+  position: fixed;
+  top: 16px;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 0 8px;
+  pointer-events: none;
+}
+
+.dock {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgba(237, 227, 207, .16);
+  border-radius: 999px;
+  background: rgba(41, 37, 29, .82);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .35);
+  pointer-events: auto;
+}
+
+.dock-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: rgba(237, 227, 207, .72);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: color 200ms ease;
+}
+
+.dock-link:hover,
+.dock-link[aria-current] {
+  color: var(--cream);
+}
+
+.dock-pill {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(201, 168, 124, .3);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .34);
+}
+
+.dock-label {
+  position: relative;
+}
+
+@media (max-width: 420px) {
+  .dock-link {
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+}

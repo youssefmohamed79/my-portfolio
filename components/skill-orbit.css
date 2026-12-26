@@ -1,14 +1,8 @@
-/* ---------- Layout ---------- */
 .orbit-wrap {
-  /* These two numbers must match RADIUS in SkillOrbit.tsx */
-  --orbit: min(62vw, 52vh, 500px);
-  --rin: .40;
-  --rout: .50;
-  --bubble: 104px;
+  --bubble: 88px;
   position: relative;
-  width: var(--orbit);
-  height: var(--orbit);
-  margin: 28px auto 34px;
+  width: 100%;
+  height: clamp(350px, 52svh, 450px);
 }
 
 .orbit-tilt {
@@ -16,60 +10,55 @@
   inset: 0;
 }
 
-/* ---------- Name in the center ---------- */
 .orbit-name {
   position: absolute;
   inset: 0;
   z-index: 2;
   display: grid;
   place-content: center;
-  text-align: center;
-  pointer-events: none;
-  font-family: var(--font-display), Georgia, serif;
+  margin: 0;
+  color: var(--tan);
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, min(11.5vw, 11svh), 5.6rem);
   font-style: italic;
   font-weight: 600;
-  color: #c3a47b;
+  letter-spacing: -.025em;
   line-height: .9;
+  text-align: center;
+  pointer-events: none;
 }
 
 .orbit-name span {
   display: block;
-  font-size: clamp(3rem, 6.6vw, 5rem);
-  letter-spacing: -.03em;
 }
 
-/* ---------- Dashed tracks ---------- */
 .orbit-track {
   position: absolute;
   top: 50%;
   left: 50%;
+  width: calc(var(--rx, 40%) * 2);
+  height: calc(var(--ry, 40%) * 2);
+  border: 1px dashed rgba(201, 168, 124, .35);
   border-radius: 50%;
-  border: 1px dashed rgba(195, 164, 124, .35);
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
-.orbit-track--in {
-  width: calc(var(--orbit) * var(--rin) * 2);
-  height: calc(var(--orbit) * var(--rin) * 2);
+.orbit-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.orbit-track--out {
-  width: calc(var(--orbit) * var(--rout) * 2);
-  height: calc(var(--orbit) * var(--rout) * 2);
-}
-
-/* ---------- Slot: moved around the ring by SkillOrbit.tsx ---------- */
 .orb-slot {
   position: absolute;
-  left: 50%;
   top: 50%;
+  left: 50%;
   z-index: 3;
   width: 0;
   height: 0;
   opacity: 0;
   transition: opacity 600ms ease;
-  will-change: transform;
 }
 
 .orbit-wrap[data-ready="true"] .orb-slot {
@@ -80,11 +69,10 @@
   z-index: 20;
 }
 
-/* ---------- Bubble ---------- */
 .orb-bubble {
   position: absolute;
-  left: 0;
   top: 0;
+  left: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -92,104 +80,111 @@
   gap: 4px;
   width: var(--bubble);
   height: var(--bubble);
-  padding: 0;
-  border: 1px solid rgba(195, 164, 124, .55);
+  padding: 0 4px;
+  border: 1px solid rgba(201, 168, 124, .55);
   border-radius: 50%;
-  background: linear-gradient(160deg, #f4ebd5 0%, #e6d6b2 100%);
-  color: #29251d;
-  font-family: var(--font-body), system-ui, sans-serif;
+  background: linear-gradient(160deg, #f4ebd5, #e6d6b2);
+  color: var(--ink);
   text-align: center;
   cursor: pointer;
-  box-shadow: 0 18px 36px rgba(0, 0, 0, .35);
-  transform: translate(-50%, -50%) scale(1);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, .35);
+  transform: translate(-50%, -50%);
   transition: transform 260ms cubic-bezier(.2, .78, .2, 1);
-  outline: none;
 }
 
-.orb-bubble:hover,
 .orb-slot[data-active="true"] .orb-bubble {
-  transform: translate(-50%, -50%) scale(1.14);
-}
-
-.orb-bubble:focus-visible {
-  outline: 2px solid #b5562e;
-  outline-offset: 4px;
+  transform: translate(-50%, -50%) scale(1.12);
 }
 
 .orb-icon {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  color: #b5562e;
+  width: 24px;
+  height: 24px;
+  color: var(--rust-deep);
 }
 
 .orb-label {
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
-/* ---------- Description card that follows the bubble ---------- */
 .orb-tip {
   --tx: -50%;
   position: absolute;
   left: 0;
-  width: 230px;
-  max-width: 68vw;
+  width: 200px;
   margin: 0;
-  padding: 12px 16px;
-  border: 1px solid rgba(195, 164, 124, .55);
-  border-radius: 16px;
+  padding: 10px 14px;
+  border: 1px solid rgba(201, 168, 124, .55);
+  border-radius: 14px;
   background: #f4ebd5;
-  color: #29251d;
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 13.5px;
+  color: var(--ink);
+  font-size: 13px;
   line-height: 1.45;
   text-align: center;
   box-shadow: 0 18px 36px rgba(0, 0, 0, .4);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transform: translateX(var(--tx)) translateY(8px);
-  transition: opacity 220ms ease, transform 260ms cubic-bezier(.2, .78, .2, 1);
+  transform: translateX(var(--tx));
+  transition: opacity 220ms ease, visibility 220ms;
 }
 
-/* Bubble in the top half: card opens below it. Bottom half: card opens above it. */
 .orb-slot[data-flip="down"] .orb-tip {
-  top: calc(var(--bubble) * .62 + 8px);
+  top: calc(var(--bubble) * .62);
 }
 
 .orb-slot[data-flip="up"] .orb-tip {
-  bottom: calc(var(--bubble) * .62 + 8px);
-  transform: translateX(var(--tx)) translateY(-8px);
+  bottom: calc(var(--bubble) * .62);
 }
 
-/* Keep the card on screen near the left and right edges */
 .orb-slot[data-h="r"] .orb-tip { --tx: -84%; }
 .orb-slot[data-h="l"] .orb-tip { --tx: -16%; }
 
 .orb-slot[data-active="true"] .orb-tip {
   opacity: 1;
-  transform: translateX(var(--tx)) translateY(0);
+  visibility: visible;
 }
 
-/* ---------- Phones ---------- */
-@media (max-width: 560px) {
-  .orbit-wrap {
-    --orbit: min(78vw, 52vh, 420px);
-    --bubble: 76px;
-  }
+.orbit-pause {
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  z-index: 4;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(201, 168, 124, .4);
+  border-radius: 50%;
+  color: var(--tan);
+  cursor: pointer;
+}
 
-  .orbit-name span {
-    font-size: clamp(2.2rem, 10vw, 3.2rem);
+@media (max-width: 640px) {
+  .orbit-wrap {
+    --bubble: 66px;
+    height: clamp(370px, 52svh, 450px);
   }
 
   .orb-icon {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
 
   .orb-label {
-    font-size: 11.5px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .orbit-wrap {
+    --bubble: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-pause {
+    display: none;
   }
 }

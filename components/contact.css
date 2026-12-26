@@ -3,10 +3,9 @@
   --ct-gold: #c3a47b;
   --ct-cream: #eee2ca;
   --ct-paper: #f1e6cb;
-  --ct-rust: #b5562e;
+  --ct-rust: var(--rust-deep);
   --ct-sage: #89946f;
   --ct-serif: var(--font-display), Georgia, serif;
-  --ct-label: var(--font-label), Georgia, serif;
   --ct-sans: var(--font-body), system-ui, sans-serif;
 
   position: relative;
@@ -112,11 +111,22 @@
 
 /* CV card */
 .ct-cv-frame {
-  width: 100%;
-  height: 360px;
+  display: block;
+  height: 400px;
+  overflow: hidden;
   border: 1px solid rgba(43, 33, 24, .2);
   border-radius: 14px;
   background: #fff;
+}
+
+.ct-cv-frame img {
+  width: 100%;
+  height: auto;
+  transition: transform 600ms cubic-bezier(.2, .78, .2, 1);
+}
+
+.ct-cv-frame:hover img {
+  transform: scale(1.025);
 }
 
 .ct-download {
@@ -176,13 +186,12 @@
   color: var(--ct-ink);
   font-family: var(--ct-sans);
   font-size: 15px;
-  outline: none;
   transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 
 .ct-field input::placeholder,
 .ct-field textarea::placeholder {
-  color: #8a7c63;
+  color: #6b5d45;
 }
 
 .ct-field input:focus,
@@ -201,13 +210,13 @@
   padding: 18px;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, #b5562e 0%, #c3a47b 50%, #89946f 100%);
+  background: linear-gradient(90deg, var(--rust-deep), var(--sage-deep));
   color: #fff;
   font-family: var(--ct-sans);
   font-size: 17px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 14px 30px rgba(181, 86, 46, .3);
+  box-shadow: 0 14px 30px rgba(20, 14, 6, .25);
   transition: transform 220ms ease, filter 220ms ease;
 }
 
@@ -294,7 +303,7 @@
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  font-family: var(--ct-label);
+  font-family: var(--ct-sans);
   font-size: 13px;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -327,12 +336,51 @@
     grid-template-columns: 1fr;
   }
 
-  .ct-cv-frame {
-  display: block;
-  width: 100%;
-  height: 520px;
-  border: 0;
-  border-radius: 14px;
-  background: #fff;
 }
+
+.ct-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 14px;
+}
+
+.ct-email a {
+  color: var(--ct-cream);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.ct-email button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(201, 168, 124, .7);
+  border-radius: 999px;
+  color: var(--ct-cream);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ct-email button:hover {
+  background: var(--ct-cream);
+  color: var(--ct-ink);
+}
+
+.ct-status {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ct-status:empty {
+  display: none;
+}
+
+.ct-foot a {
+  padding: 6px 0;
 }

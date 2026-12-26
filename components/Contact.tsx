@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import Image from "next/image";
 import type { FormEvent, ReactNode } from "react";
 import "./contact.css";
 import Parallax from "./Parallax";
@@ -8,18 +9,6 @@ import Parallax from "./Parallax";
 const EMAIL = "Youssefm.aly5@gmail.com";
 const GITHUB = "https://github.com/youssefmohamed79";
 const LINKEDIN = "https://www.linkedin.com/in/youssef-m-aly/";
-
-/* No server yet: this opens the visitor's email app with the message filled in */
-function sendMessage(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const name = String(data.get("name") ?? "");
-  const from = String(data.get("email") ?? "");
-  const message = String(data.get("message") ?? "");
-  const subject = `Portfolio message from ${name}`;
-  const body = `${message}\n\n${name} (${from})`;
-  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
 
 function Svg({ children, size = 20 }: { children: ReactNode; size?: number }) {
   return (
@@ -42,26 +31,52 @@ function ChatIcon() {
 }
 
 export default function Contact() {
-      const [year, setYear] = useState<number | null>(null);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  const [status, setStatus] = useState("");
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setStatus("Email address copied.");
+    } catch {
+      setStatus(`Could not copy. The address is ${EMAIL}`);
+    }
+  }
+
+  /* No server: this opens the visitor's email app with the message filled in */
+  function sendMessage(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get("name") ?? "");
+    const from = String(data.get("email") ?? "");
+    const message = String(data.get("message") ?? "");
+    const subject = `Portfolio message from ${name}`;
+    const body = `${message}\n\n${name} (${from})`;
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setStatus(`Your email app should open with the message. If nothing happens, copy ${EMAIL} and write to me directly.`);
+  }
+
   return (
-    <section id="contact" className="ct">
+    <section id="contact" className="ct" aria-labelledby="contact-title">
       <div className="ct-wrap">
-                <Parallax mode="arrive" from={90} to={0}>
+                <Parallax mode="arrive" from={40} to={0}>
         <div className="ct-head">
           <ChatIcon />
           <div>
-            <h2 className="ct-title">Let&rsquo;s Talk</h2>
+            <h2 id="contact-title" className="ct-title">Let&rsquo;s Talk</h2>
             <p className="ct-lead">
               Have questions or opportunities?
               <br />
               Feel free to reach out!
             </p>
+            <div className="ct-email">
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <button type="button" onClick={copyEmail}>Copy email</button>
+            </div>
                     </div>
         </div>
         </Parallax>
 
-        <Parallax mode="arrive" from={150} to={0}>
+        <Parallax mode="arrive" from={60} to={0}>
         <div className="ct-main">
 
         
@@ -82,11 +97,10 @@ export default function Contact() {
               </a>
             </div>
 
-           <iframe
-  className="ct-cv-frame"
-  src="/cv.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
-  title="Youssef Mohamed CV"
-/>
+            {/* shortcut: a picture of page 1; re-render public/cv-preview.png when the CV changes */}
+            <a className="ct-cv-frame" href="/cv.pdf" target="_blank" rel="noopener noreferrer">
+              <Image src="/cv-preview.png" alt="Preview of page 1 of my CV. Opens the PDF." width={980} height={1268} sizes="(max-width: 900px) 90vw, 500px" />
+            </a>
 
             <a className="ct-download" href="/cv.pdf" download>
               <Svg size={20}>
@@ -112,11 +126,11 @@ export default function Contact() {
               <div className="ct-row">
                 <div className="ct-field">
                   <label htmlFor="ct-name">Name</label>
-                  <input id="ct-name" name="name" type="text" placeholder="Your name" required />
+                  <input id="ct-name" name="name" type="text" placeholder="Your name" autoComplete="name" required />
                 </div>
                 <div className="ct-field">
                   <label htmlFor="ct-email">Email</label>
-                  <input id="ct-email" name="email" type="email" placeholder="your@email.com" required />
+                  <input id="ct-email" name="email" type="email" placeholder="your@email.com" autoComplete="email" required />
                 </div>
               </div>
 
@@ -126,15 +140,16 @@ export default function Contact() {
               </div>
 
               <button className="ct-send" type="submit">
-                Send Message
+                Open in email app
               </button>
+              <p className="ct-status" role="status">{status}</p>
             </form>
           </div>
                 </div>
         </Parallax>
 
         {/* Link cards */}
-        <Parallax mode="arrive" from={210} to={0}>
+        <Parallax mode="arrive" from={70} to={0}>
         <div className="ct-links">
           <a className="ct-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
             <span className="ct-link-badge">
@@ -193,7 +208,7 @@ export default function Contact() {
 
         <footer className="ct-foot">
           <span>Youssef Mohamed</span>
-         <span>© {year ?? ""}</span>
+          <a href="#home">Back to top</a>
         </footer>
       </div>
     </section>

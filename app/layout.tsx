@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, EB_Garamond, Inter } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-display",
-});
-
-const label = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-label",
 });
 
 const body = Inter({
@@ -20,10 +14,14 @@ const body = Inter({
   variable: "--font-body",
 });
 
+const title = "Youssef Mohamed | Computer Engineering Student";
+const description =
+  "Computer Engineering student at AAST seeking software, AI and computer engineering internships. Java and Android projects.";
+
 export const metadata: Metadata = {
-  title: "Youssef Mohamed | Software Engineer",
-  description:
-    "Portfolio of Youssef Mohamed, Computer Engineering student and software engineer.",
+  title,
+  description,
+  openGraph: { title, description, type: "website" },
 };
 
 export default function RootLayout({
@@ -32,10 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${label.variable} ${body.variable}`}
-    >
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>{children}</body>
     </html>
   );

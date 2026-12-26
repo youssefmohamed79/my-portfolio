@@ -2,10 +2,18 @@
 
 :root {
   --bg: #2e2c24;
+  --bg-deep: #211e18;
+  --ink: #29251d;
   --tan: #c9a87c;
   --cream: #ede3cf;
-  --rust: #b5562e;
-  --ink: #2b2118;
+  --paper: #efe3ca;
+  --rust: #b5562e; /* decoration only: too low-contrast for small text */
+  --rust-light: #e8956b; /* rust text on dark */
+  --rust-deep: #8c3b1c; /* rust text on paper */
+  --sage: #89946f;
+  --sage-deep: #4d5a39;
+  --serif: var(--font-display), Georgia, serif;
+  --sans: var(--font-body), system-ui, sans-serif;
 }
 
 html.lenis,
@@ -17,14 +25,42 @@ html.lenis body {
   scroll-behavior: auto !important;
 }
 
-.lenis.lenis-stopped {
+html:has(dialog[open]) {
   overflow: hidden;
 }
 
 body {
   background: var(--bg);
   color: var(--cream);
-  font-family: var(--font-body), sans-serif;
+  font-family: var(--sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--tan);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--rust-light);
+  outline-offset: 3px;
+}
+
+/* Sections ease in as they scroll into view, where the browser supports it */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 220px;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
 }
